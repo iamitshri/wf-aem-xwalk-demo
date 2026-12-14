@@ -1,0 +1,8 @@
+{
+  "mappings": [
+    "/content/wf-aem-xwalk-demo/:/"
+  ],
+  "includes": [
+    "/content/wf-aem-xwalk-demo/"
+  ]
+}

@@ -1,9 +1,11 @@
-# Your Project's Title...
-Your project's description...
+# Workfront AI Collaborators — AEM Crosswalk Demo (`wf-aem-xwalk-demo`)
+
+Stage AEM Cloud Service Edge Delivery Services (Crosswalk / Universal Editor) site backed by `author-p77504-e175976-cmstg.adobeaemcloud.com` for Garage Week 2026 Workfront AI Collaborators demos, styled with the Powder Hounds Resort brand palette.
 
 ## Environments
-- Preview: https://main--{repo}--{owner}.aem.page/
-- Live: https://main--{repo}--{owner}.aem.live/
+- Preview: https://main--wf-aem-xwalk-demo--iamitshri.aem.page/
+- Live: https://main--wf-aem-xwalk-demo--iamitshri.aem.live/
+- Stage AEM Author: https://author-p77504-e175976-cmstg.adobeaemcloud.com/sites.html/content/wf-aem-xwalk-demo
 
 ## Documentation
 

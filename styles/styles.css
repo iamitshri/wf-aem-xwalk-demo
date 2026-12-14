@@ -11,13 +11,21 @@
  */
 
 :root {
-  /* colors */
-  --background-color: white;
-  --light-color: #f8f8f8;
-  --dark-color: #505050;
-  --text-color: #131313;
-  --link-color: #3b63fb;
-  --link-hover-color: #1d3ecf;
+  /* Powder Hounds Resort brand palette */
+  --brand-navy: #0b2545;
+  --brand-white: #fff;
+  --brand-blue: #13a4e0;
+  --brand-orange: #ff7a3d;
+
+  /* semantic colors */
+  --background-color: var(--brand-white);
+  --light-color: #f4f7fa;
+  --dark-color: var(--brand-navy);
+  --text-color: #1f2933;
+  --link-color: var(--brand-blue);
+  --link-hover-color: var(--brand-navy);
+  --cta-color: var(--brand-orange);
+  --cta-hover-color: var(--brand-navy);
 
   /* fonts */
   --body-font-family: roboto, roboto-fallback, sans-serif;
@@ -106,9 +114,11 @@ h5,
 h6 {
   margin-top: 0.8em;
   margin-bottom: 0.25em;
+  color: var(--brand-navy);
   font-family: var(--heading-font-family);
-  font-weight: 600;
+  font-weight: 700;
   line-height: 1.25;
+  letter-spacing: -0.01em;
   scroll-margin: 40px;
 }
 
@@ -127,6 +137,13 @@ pre,
 blockquote {
   margin-top: 0.8em;
   margin-bottom: 0.25em;
+}
+
+blockquote {
+  margin-left: 0;
+  padding: 8px 0 8px 20px;
+  border-left: 4px solid var(--brand-blue);
+  color: var(--brand-navy);
 }
 
 code,
@@ -199,18 +216,19 @@ button.button:disabled {
 
 a.button.primary,
 button.button.primary {
-  border-color: var(--text-color);
-  background-color: var(--text-color);
-  color: var(--background-color);
+  border-color: var(--cta-color);
+  background-color: var(--cta-color);
+  color: var(--brand-white);
+  font-weight: 700;
 }
 
 a.button.primary:hover,
 a.button.primary:focus-visible,
 button.button.primary:hover,
 button.button.primary:focus-visible {
-  border-color: var(--dark-color);
-  background-color: var(--dark-color);
-  color: var(--light-color);
+  border-color: var(--cta-hover-color);
+  background-color: var(--cta-hover-color);
+  color: var(--brand-white);
 }
 
 a.button.primary[aria-disabled="true"],
@@ -226,18 +244,19 @@ button.button.primary:disabled:focus-visible {
 
 a.button.secondary,
 button.button.secondary {
-  border-color: var(--text-color);
+  border-color: var(--brand-navy);
   background-color: transparent;
-  color: var(--text-color);
+  color: var(--brand-navy);
+  font-weight: 600;
 }
 
 a.button.secondary:hover,
 a.button.secondary:focus-visible,
 button.button.secondary:hover,
 button.button.secondary:focus-visible {
-  border-color: var(--dark-color);
-  background-color: var(--light-color);
-  color: var(--dark-color);
+  border-color: var(--brand-navy);
+  background-color: var(--brand-navy);
+  color: var(--brand-white);
 }
 
 a.button.secondary[aria-disabled="true"],
@@ -254,17 +273,19 @@ button.button.secondary:disabled:focus-visible {
 /* high-impact call-to-action */
 a.button.accent,
 button.button.accent {
-  border-color: var(--link-color);
-  background-color: var(--link-color);
-  color: var(--background-color);
+  border-color: var(--cta-color);
+  background-color: var(--cta-color);
+  color: var(--brand-white);
+  font-weight: 700;
 }
 
 a.button.accent:hover,
 a.button.accent:focus-visible,
 button.button.accent:hover,
 button.button.accent:focus-visible {
-  border-color: var(--link-hover-color);
-  background-color: var(--link-hover-color);
+  border-color: var(--cta-hover-color);
+  background-color: var(--cta-hover-color);
+  color: var(--brand-white);
 }
 
 a.button.accent[aria-disabled="true"],
@@ -321,5 +342,48 @@ main .section.light,
 main .section.highlight {
   background-color: var(--light-color);
   margin: 0;
-  padding: 40px 0;
+  padding: 48px 0;
+}
+
+main .section.dark {
+  background-color: var(--brand-navy);
+  color: var(--brand-white);
+  margin: 0;
+  padding: 48px 0;
+}
+
+main .section.dark h1,
+main .section.dark h2,
+main .section.dark h3,
+main .section.dark h4,
+main .section.dark h5,
+main .section.dark h6 {
+  color: var(--brand-white);
+}
+
+/* Keep links white on Deep Navy (never Alpine Blue on navy) */
+main .section.dark a:any-link:not(.button) {
+  color: var(--brand-white);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+main .section.dark a.button.primary:hover,
+main .section.dark a.button.primary:focus-visible,
+main .section.dark a.button.accent:hover,
+main .section.dark a.button.accent:focus-visible {
+  border-color: var(--brand-white);
+  background-color: var(--brand-white);
+  color: var(--brand-navy);
+}
+
+main .section.dark a.button.secondary {
+  border-color: var(--brand-white);
+  color: var(--brand-white);
+}
+
+main .section.dark a.button.secondary:hover,
+main .section.dark a.button.secondary:focus-visible {
+  background-color: var(--brand-white);
+  color: var(--brand-navy);
 }

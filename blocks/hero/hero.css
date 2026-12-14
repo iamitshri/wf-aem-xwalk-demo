@@ -5,15 +5,65 @@
 
 .hero {
   position: relative;
-  padding: 40px 24px;
-  min-height: 300px;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: flex-end;
+  padding: 56px 24px 48px;
+  min-height: 420px;
+  background-color: var(--brand-navy);
+  color: var(--brand-white);
 }
 
-.hero h1 {
+.hero h1,
+.hero h2,
+.hero h3,
+.hero p {
   max-width: 1200px;
   margin-left: auto;
   margin-right: auto;
-  color: var(--background-color);
+  color: var(--brand-white);
+  text-shadow: 0 2px 12px rgb(11 37 69 / 50%);
+}
+
+.hero h1 {
+  margin-top: 0;
+}
+
+.hero p:has(picture) {
+  margin: 0;
+}
+
+.hero .button-wrapper {
+  max-width: 1200px;
+  margin: 20px auto 0;
+}
+
+/* Keep links white over the Deep Navy hero scrim */
+.hero a:any-link:not(.button) {
+  color: var(--brand-white);
+  text-decoration: underline;
+  text-underline-offset: 3px;
+}
+
+.hero a.button.primary:hover,
+.hero a.button.primary:focus-visible,
+.hero a.button.accent:hover,
+.hero a.button.accent:focus-visible {
+  border-color: var(--brand-white);
+  background-color: var(--brand-white);
+  color: var(--brand-navy);
+}
+
+.hero a.button.secondary {
+  border-color: var(--brand-white);
+  color: var(--brand-white);
+}
+
+.hero a.button.secondary:hover,
+.hero a.button.secondary:focus-visible {
+  background-color: var(--brand-white);
+  color: var(--brand-navy);
 }
 
 .hero picture {
@@ -24,6 +74,19 @@
   box-sizing: border-box;
 }
 
+.hero picture::after {
+  content: '';
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(
+    180deg,
+    rgb(11 37 69 / 18%) 0%,
+    rgb(11 37 69 / 52%) 55%,
+    rgb(11 37 69 / 84%) 100%
+  );
+  pointer-events: none;
+}
+
 .hero img {
   object-fit: cover;
   width: 100%;
@@ -32,6 +95,7 @@
 
 @media (width >= 900px) {
   .hero {
-    padding: 40px 32px;
+    min-height: 520px;
+    padding: 72px 32px 56px;
   }
 }
