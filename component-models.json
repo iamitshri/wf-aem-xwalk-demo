@@ -32,6 +32,12 @@
         "valueType": "string",
         "name": "footer",
         "label": "Footer Path"
+      },
+      {
+        "component": "text",
+        "valueType": "string",
+        "name": "theme",
+        "label": "Theme"
       }
     ]
   },

@@ -1,0 +1,309 @@
+/*
+ * Page-isolated theme for the Run for Gold running-shoe demo.
+ * Loaded conditionally by scripts/scripts.js only when page metadata sets
+ * theme=run-for-gold. All rules are individually scoped under body.run-for-gold
+ * so other pages on wf-aem-xwalk-demo keep their Powder Hounds styling.
+ */
+
+body.run-for-gold {
+  --brand-navy: #181914;
+  --brand-blue: #795000;
+  --gold: #ffc73b;
+  --paper: #f6f5ef;
+  --line: #dedfd8;
+  --edge: max(5vw, (100% - 75rem) / 2);
+  --text-color: #41443d;
+  --link-color: var(--brand-blue);
+  --link-hover-color: var(--brand-navy);
+  --cta-color: var(--brand-navy);
+  --cta-hover-color: #383a34;
+  --light-color: var(--paper);
+  --dark-color: var(--brand-navy);
+  --body-font-size-m: clamp(1.0625rem, 1.3vw, 1.25rem);
+  --body-font-size-s: 1rem;
+  --nav-height: 4.5rem;
+
+  overflow-wrap: anywhere;
+}
+
+body.run-for-gold :focus-visible {
+  outline: 3px solid #1759b1;
+  outline-offset: 4px;
+}
+
+body.run-for-gold main .section.dark :focus-visible {
+  outline-color: var(--gold);
+}
+
+body.run-for-gold main :is(h1, h2, h3, h4, h5, h6) {
+  margin: 1.2em 0 0.35em;
+  line-height: 1.06;
+  letter-spacing: -0.035em;
+  text-wrap: balance;
+  scroll-margin-top: calc(var(--nav-height) + 1rem);
+}
+
+body.run-for-gold main h2 {
+  font-size: clamp(2.25rem, 4vw, 3.75rem);
+}
+
+body.run-for-gold main h3 {
+  font-size: clamp(1.375rem, 2vw, 1.75rem);
+}
+
+body.run-for-gold footer {
+  background: #fff;
+  color: #565951;
+  border-top: 1px solid var(--line);
+  font-size: 1rem;
+}
+
+body.run-for-gold footer .footer > div {
+  max-width: none;
+  padding: 2rem var(--edge);
+}
+
+body.run-for-gold footer .default-content-wrapper {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  gap: 0.75rem 2rem;
+}
+
+body.run-for-gold footer a:any-link {
+  color: var(--brand-navy);
+  text-decoration-color: #95988d;
+  text-underline-offset: 0.25em;
+}
+
+body.run-for-gold footer a:hover {
+  color: var(--brand-blue);
+  opacity: 1;
+}
+
+body.run-for-gold main a:any-link:where(:not(.button)) {
+  text-decoration: underline;
+  text-underline-offset: 0.2em;
+}
+
+body.run-for-gold header .nav-wrapper {
+  background: #fff;
+  color: var(--brand-navy);
+  box-shadow: inset 0 -1px var(--line);
+}
+
+body.run-for-gold header nav {
+  gap: 0 0.625rem;
+  max-width: none;
+  padding-inline: var(--edge);
+}
+
+body.run-for-gold header nav .nav-hamburger {
+  margin-left: -12px;
+}
+
+body.run-for-gold header nav .nav-hamburger button {
+  display: grid;
+  place-items: center;
+  width: 44px;
+  height: 44px;
+  color: inherit;
+  cursor: pointer;
+}
+
+body.run-for-gold header .nav-brand {
+  font-size: clamp(1.25rem, 2vw, 1.75rem);
+  letter-spacing: -0.035em;
+  text-transform: uppercase;
+}
+
+body.run-for-gold header .nav-brand a::before,
+body.run-for-gold main .hero h1::after {
+  content: '';
+  display: inline-block;
+  width: 0.22em;
+  height: 0.72em;
+  margin: 0 0.56em 0 0.24em;
+  transform: skewX(-18deg);
+  background: var(--gold);
+  box-shadow: 0.32em 0 var(--gold);
+}
+
+body.run-for-gold header nav a:not(.button) {
+  color: var(--brand-navy);
+}
+
+body.run-for-gold header nav a:not(.button):hover {
+  color: var(--brand-blue);
+  text-decoration-thickness: 2px;
+  text-underline-offset: 0.3em;
+}
+
+body.run-for-gold main > .section {
+  margin: 0;
+  padding: clamp(2.75rem, 5vw, 5rem) var(--edge);
+}
+
+body.run-for-gold main > .section > .default-content-wrapper {
+  max-width: 42rem;
+  padding: 0;
+  text-wrap: pretty;
+}
+
+body.run-for-gold main .default-content-wrapper > :first-child {
+  margin-top: 0;
+}
+
+body.run-for-gold main .default-content-wrapper > :last-child {
+  margin-bottom: 0;
+}
+
+body.run-for-gold main .section + .section {
+  border-top: 1px solid var(--line);
+}
+
+body.run-for-gold main > .section.hero-container {
+  position: relative;
+  box-sizing: border-box;
+  padding: 0 0 2.5rem;
+  background: var(--paper);
+  color: var(--text-color);
+}
+
+body.run-for-gold main .hero-container > .hero-wrapper {
+  padding: 0;
+  max-width: none;
+}
+
+body.run-for-gold main .hero-container > .default-content-wrapper {
+  max-width: none;
+  padding: 1.25rem var(--edge) 0;
+}
+
+body.run-for-gold main .hero-container .default-content-wrapper :is(h1, h2, h3) {
+  color: var(--brand-navy);
+  font: 700 clamp(1.25rem, 1.6vw, 1.5rem) / 1.2 var(--body-font-family);
+  letter-spacing: -0.025em;
+}
+
+/* The section holds the photo so the Title and Text below the Hero share its left column. */
+body.run-for-gold main .hero {
+  position: static;
+  isolation: auto;
+  display: block;
+  min-height: 0;
+  padding: 0;
+  color: var(--brand-navy);
+  background: transparent;
+}
+
+body.run-for-gold main .hero picture {
+  position: relative;
+  display: block;
+  aspect-ratio: 16 / 10;
+  z-index: auto;
+}
+
+body.run-for-gold main .hero picture::after {
+  content: none;
+}
+
+body.run-for-gold main .hero img {
+  display: block;
+}
+
+body.run-for-gold main .hero :is(h1, h2, h3, p) {
+  max-width: none;
+  margin: 1.5rem var(--edge) 0;
+  color: inherit;
+  text-shadow: none;
+}
+
+body.run-for-gold main .hero p:has(picture) {
+  margin: 0;
+}
+
+body.run-for-gold main .hero h1 {
+  font-size: clamp(2.25rem, 13vw, 6rem);
+  line-height: 0.92;
+  letter-spacing: -0.045em;
+  text-transform: uppercase;
+}
+
+body.run-for-gold main .hero a:any-link:not(.button) {
+  color: inherit;
+}
+
+body.run-for-gold :is(header, main) a.button:any-link {
+  min-height: 44px;
+  padding: 0.625rem 1.125rem;
+  font-size: 1rem;
+  font-weight: 700;
+  white-space: normal;
+  text-align: center;
+}
+
+body.run-for-gold :is(header, main) a.button:is(.primary, .accent):is(:hover, :focus-visible):not([aria-disabled='true']) {
+  background: var(--gold);
+  color: var(--brand-navy);
+  border-color: var(--gold);
+  text-decoration: none;
+}
+
+body.run-for-gold main .hero a.button.secondary:not([aria-disabled='true']) {
+  color: var(--brand-navy);
+  border-color: var(--brand-navy);
+}
+
+body.run-for-gold main .hero a.button.secondary:is(:hover, :focus-visible):not([aria-disabled='true']) {
+  background: var(--brand-navy);
+  color: #fff;
+}
+
+@media (width < 900px) {
+  body.run-for-gold header nav .nav-sections a {
+    display: inline-flex;
+    align-items: center;
+    min-height: 44px;
+  }
+
+  body.run-for-gold header nav .nav-tools a.button {
+    padding-inline: 0.75rem;
+    font-size: 0.9375rem;
+  }
+}
+
+@media (width >= 900px) {
+  body.run-for-gold header nav .nav-sections ul {
+    justify-content: center;
+  }
+
+  body.run-for-gold main > .section.hero-container:has(.hero picture) {
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    min-height: clamp(28rem, 38vw, 38rem);
+    padding: 3rem calc(50% + 5rem) 3rem var(--edge);
+  }
+
+  body.run-for-gold main .hero-container:has(.hero picture) > div {
+    margin: 0;
+    padding-inline: 0;
+  }
+
+  body.run-for-gold main .hero-container .hero picture {
+    position: absolute;
+    inset: 0 0 0 calc(50% - 2rem);
+    aspect-ratio: auto;
+  }
+
+  body.run-for-gold main .hero:has(picture) :is(h1, h2, h3, p) {
+    margin-inline: 0;
+  }
+
+  body.run-for-gold main .hero:has(picture) h1 {
+    max-width: 4.15em;
+    margin-top: 0;
+    font-size: clamp(4rem, 8vw, 7.25rem);
+  }
+}

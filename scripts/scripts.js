@@ -129,6 +129,9 @@ export function decorateMain(main) {
 async function loadEager(doc) {
   document.documentElement.lang = 'en';
   decorateTemplateAndTheme();
+  if (document.body.classList.contains('run-for-gold')) {
+    await loadCSS(`${window.hlx.codeBasePath}/styles/run-for-gold.css`).catch(() => {});
+  }
   const main = doc.querySelector('main');
   if (main) {
     decorateMain(main);
